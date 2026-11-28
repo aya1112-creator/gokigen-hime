@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ごきげん姫の自分軸アプリ｜アプリの機能紹介</title>
+<meta name="description" content="自分の物語の主役は、自分自身。ごきげん姫のお城「ローズパレス」の6つのお部屋をご案内します。">
+<meta property="og:title" content="ごきげん姫の自分軸アプリ｜アプリの機能紹介">
+<meta property="og:description" content="自分の本音に気づき、心と身体を整え、小さな習慣から理想の自分へ。6つのお部屋をご案内します。">
+<meta property="og:image" content="images/hero_home.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#fffaf3">
+<link rel="icon" href="images/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--rose:#d4537e;--rose-d:#a8325e;--ivory:#fffaf3;--cream:#fff3ea;--gold:#c9a45c;--brown:#4a2a24;--sub:#5f3f38;--pink-bg:#fdeef3}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--brown);font-weight:500;text-shadow:0 1px 2px rgba(255,255,255,.95),0 0 5px rgba(255,255,255,.85);font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",system-ui,sans-serif;line-height:1.9;font-size:15px;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+h1,h2,h3,h4{margin:0;font-weight:700}
+.wrap{max-width:520px;margin:0 auto;padding:0 20px}
+section{position:relative}
+.sec{padding:56px 0}
+.eyebrow{font-size:12px;letter-spacing:.3em;color:var(--rose);margin:0 0 6px;text-align:center}
+.h2{font-family:"Shippori Mincho",serif;font-size:22px;line-height:1.6;color:var(--rose-d);text-align:center;margin:0 0 22px}
+.gline{width:56px;height:1px;background:var(--gold);margin:0 auto 22px}
+.btn{display:block;width:100%;max-width:340px;margin:0 auto;text-align:center;text-decoration:none;background:linear-gradient(90deg,#e0618f,#c8416f);color:#fff;font-weight:700;font-size:15px;padding:16px 14px;border-radius:999px;letter-spacing:.04em;box-shadow:0 4px 12px rgba(168,50,94,.22);border:1px solid #e9bfcf}
+.btn:active{transform:translateY(1px)}
+.btn.sub{background:#fff;color:var(--rose-d);box-shadow:none;border:1px solid var(--gold)}
+.fv img{width:100%;height:auto}
+.fv-txt{text-align:center;padding:26px 20px 34px;background:linear-gradient(180deg,var(--ivory),var(--pink-bg))}
+.fv-copy{font-family:"Shippori Mincho",serif;font-size:19px;color:var(--rose-d);margin:0 0 12px;line-height:1.7}
+.fv-lead{font-size:14.5px;color:var(--brown);margin:0 0 22px}
+.fv-btns{display:grid;gap:12px;justify-items:center}
+.worry{background:var(--cream)}
+.worry ul{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:10px}
+.worry li{background:#fff;border:1px solid #f0dccd;border-radius:14px;padding:13px 16px 13px 44px;position:relative;font-size:14.5px}
+.worry li:before{content:"♡";position:absolute;left:16px;top:12px;color:var(--rose)}
+.worry p.msg{text-align:center;color:var(--brown);margin:0}
+.what-card{background:#fff;border:1px solid var(--gold);border-radius:20px;padding:26px 20px}
+.what-card p{margin:0 0 14px}
+.loop{display:grid;gap:10px;margin:18px 0 6px}
+.loop div{display:flex;gap:12px;align-items:center;background:var(--pink-bg);border-radius:14px;padding:12px 14px}
+.loop i{flex:none;width:40px;height:40px;border-radius:50%;color:#fff;font-style:normal;font-weight:700;display:flex;align-items:center;justify-content:center}
+.loop b{display:block;font-size:15px;color:var(--rose-d)}
+.loop span{font-size:13px;color:var(--sub);line-height:1.6}
+.rooms-head{background:linear-gradient(180deg,var(--pink-bg),var(--ivory))}
+.nav{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:6px}
+.tile{display:block;background:var(--t);border:1.5px solid var(--c);border-radius:14px;padding:6px 6px 12px;text-decoration:none;color:var(--brown)}
+.tile img{width:100%;height:auto;border-radius:9px}
+.tile-row{display:flex;gap:8px;align-items:flex-start;margin:9px 4px 0}
+.tile-row i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;font-style:normal;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.tile b{display:block;font-family:"Shippori Mincho",serif;font-size:14.5px;color:var(--rose-d);line-height:1.45}
+.tile span{display:block;font-size:12.5px;color:var(--sub);line-height:1.6;margin-top:3px;text-wrap:pretty}
+.room{padding:44px 0;border-top:1px solid #f0e3d6}
+.room-in{max-width:560px;margin:0 auto;padding:0 20px}
+.gcard{background:var(--t);border:1.5px solid var(--c);border-radius:16px;padding:18px 14px 12px;margin:0 0 14px;position:relative;margin-top:24px}
+.pill{position:absolute;top:-13px;left:14px;background:var(--c);color:#fff;font-size:12.5px;font-weight:700;padding:3px 14px;border-radius:999px}
+.gcard p{margin:0;font-size:14px;line-height:1.85}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grid3 figure{margin:0;background:#fff;border:1px solid var(--c);border-radius:10px;padding:4px}
+.grid3{grid-template-columns:repeat(2,1fr)}
+@media (min-width:860px){.grid3{grid-template-columns:repeat(3,1fr)}}
+.grid3.g3{grid-template-columns:1fr}
+@media (min-width:860px){.grid3.g3{grid-template-columns:repeat(3,1fr)}}
+.grid3 img{border-radius:7px;width:100%;height:auto;aspect-ratio:2.15/1;object-fit:cover;object-position:left center;display:block;clip-path:inset(2.2% 1.2% 2.2% 1.2% round 7px)}
+.grid3 figcaption{text-align:center;font-size:11.5px;margin:3px 0 1px;line-height:1.4}
+.books{display:flex;justify-content:space-around;gap:6px}
+.book{position:relative;width:30%}
+.book img{width:100%}
+.book p{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-family:"Shippori Mincho",serif;font-size:9.5px;line-height:1.45;color:#1a1a1a;font-weight:700}
+.room-no{font-size:12px;letter-spacing:.3em;color:var(--gold);margin:0 0 8px}
+.room-img{width:100%;height:auto;border-radius:18px;border:1px solid var(--gold)}
+.room-name{font-family:"Shippori Mincho",serif;font-size:24px;color:var(--c);margin:20px 0 0;display:flex;align-items:baseline;gap:10px}
+.room-name span{font-size:15px;color:var(--gold)}
+.room-en{margin:0 0 10px;font-size:12px;letter-spacing:.25em;color:var(--sub)}
+.room-catch{font-weight:700;font-size:16px;line-height:1.75;margin:14px 0 8px;color:var(--brown)}
+.room-lead{font-size:14.5px;color:var(--sub);margin:0 0 20px}
+.room-main{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
+.room-main:has(.phone){grid-template-columns:168px 1fr}
+.phone-in.shot{min-height:0;background:#fff}
+.phone-in.shot:before{display:none}
+.phone-in.shot img{width:100%;height:auto}
+.room-feat h4{font-size:14px;color:var(--c);margin:0 0 6px}
+.ticks{list-style:none;margin:0;padding:0}
+.ticks li{position:relative;padding-left:16px;font-size:14px;line-height:1.7;margin:0 0 7px}
+.ticks li:before{content:"";position:absolute;left:2px;top:.65em;width:6px;height:6px;border-radius:50%;background:var(--c)}
+.box{background:#fff;border:1px solid #efd7c4;border-left:4px solid var(--c);border-radius:12px;padding:12px 14px;margin:0 0 10px}
+.box h4{font-size:13.5px;color:var(--c);margin:0 0 4px}
+.box p{margin:0;font-size:14px;line-height:1.8}
+.box.gain{background:var(--cream)}
+.care3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.care3 figure{margin:0}
+.care3 img{border-radius:10px;border:1px solid var(--gold);aspect-ratio:3/2;object-fit:cover;width:100%}
+.care3 figcaption{text-align:center;font-size:12px;color:var(--sub);margin-top:3px}
+.phone{width:168px}
+.phone-in{border:5px solid #3a2a2a;border-radius:24px;overflow:hidden;background:#fff;position:relative;min-height:230px}
+.phone-in:before{content:"";position:absolute;top:5px;left:50%;transform:translateX(-50%);width:40px;height:8px;background:#3a2a2a;border-radius:6px;z-index:2}
+.phone-top img{width:100%;height:62px;object-fit:cover;object-position:right center}
+.phone-body{padding:8px 8px 10px;background:linear-gradient(180deg,#fff,#fdf2f6);font-size:9.5px;line-height:1.5}
+.phone-bar{height:62px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;background:linear-gradient(135deg,#f8c6d8,#fde6ef);color:var(--rose-d);font-family:"Shippori Mincho",serif;font-size:11px}
+.phone-note{font-size:10px;color:var(--sub);text-align:center;margin:5px 0 0}
+.m-row{display:flex;gap:6px;align-items:center;background:#fff;border:1px solid #f1dfe5;border-radius:8px;padding:5px 6px;margin-bottom:5px;color:var(--brown);font-weight:500}
+.m-row i{flex:none;width:16px;height:16px;border-radius:50%;color:#fff;font-style:normal;font-size:9px;display:flex;align-items:center;justify-content:center}
+.m-row i.chk{background:#16a34a}.m-row i.off{background:#fff;border:1px solid #bbb}
+.m-bubble{display:flex;gap:5px;align-items:flex-start;background:#fff;border:1px solid #f1dfe5;border-radius:8px;padding:5px;margin-bottom:6px}
+.m-bubble img{width:22px;height:22px;border-radius:50%;flex:none}.m-bubble p{margin:0;font-size:8.5px;line-height:1.5}
+.m-input{border:1px solid #e5c8d4;background:#fff;border-radius:8px;padding:8px 6px;color:#aaa;margin-bottom:6px}
+.m-btn{background:linear-gradient(90deg,#e0618f,#c8416f);color:#fff;border-radius:999px;padding:6px 4px;text-align:center;font-size:8.5px;margin-bottom:7px;line-height:1.4}
+.m-mirror{border:2px solid var(--gold);border-radius:40px 40px 12px 12px;background:#fdeef6;padding:10px 4px;text-align:center;font-family:"Shippori Mincho",serif;color:var(--rose-d);font-size:10px;line-height:1.6}
+.m-saved{text-align:center;color:#16a34a;font-size:9px;margin:5px 0 0}
+.m-tabs{display:flex;gap:3px;margin-bottom:6px}.m-tabs b{flex:1;text-align:center;border:1px solid #0284c7;color:#0284c7;border-radius:999px;font-size:8.5px;padding:2px 0;font-weight:500}.m-tabs b:first-child{color:#fff}
+.m-gauge{margin-bottom:6px;background:#e9eef3;border-radius:999px;height:14px;position:relative;overflow:hidden}.m-gauge span{position:absolute;left:6px;top:0;line-height:14px;z-index:1;color:var(--brown);font-size:9px}.m-gauge em{display:block;height:100%;background:linear-gradient(90deg,#7dd3fc,#38bdf8)}
+.future{background:linear-gradient(180deg,var(--pink-bg),var(--cream))}
+.future ul{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px}
+.future li{display:flex;gap:14px;align-items:center;background:#fff;border:1.5px solid #f3c6da;border-radius:14px;padding:14px 16px;font-size:13px;font-weight:700;line-height:1.7;color:#5a3a40}
+.future .fbr{display:inline}
+.future li i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--rose);color:#fff;font-style:normal;font-size:15px;display:flex;align-items:center;justify-content:center;text-shadow:0 1px 2px rgba(110,25,65,.35)}
+.future li span{display:block}
+.future .small{font-size:12.5px;color:var(--sub);text-align:center;margin:0}
+.cta{text-align:center;background:var(--pink-bg)}
+.cta .quote{font-family:"Shippori Mincho",serif;font-size:20px;color:var(--rose-d);line-height:1.7;margin:0 0 10px}
+.cta p{margin:0 0 22px;font-size:14.5px}
+footer{padding:26px 20px 36px;text-align:center;font-size:12.5px;color:var(--sub);line-height:1.9}
+footer p{margin:0 0 8px}
+.btn,.pill,.m-btn{text-shadow:0 1px 2px rgba(110,25,65,.45)}
+.btn.sub{text-shadow:0 1px 2px rgba(255,255,255,.95),0 0 4px rgba(255,255,255,.8)}
+.loop i,.tile-row i{text-shadow:0 1px 2px rgba(0,0,0,.35)}
+h1,h2,h3,.h2,.room-catch,.tile b{text-shadow:0 1px 2px #fff,0 0 6px rgba(255,255,255,.9)}
+.eyebrow,.room-no{text-shadow:0 1px 2px #fff,0 0 4px rgba(255,255,255,.9)}
+@media (min-width:600px) and (max-width:859px){
+  .future li{font-size:14.5px}
+  .future .fbr{display:none}
+}
+@media (min-width:860px){
+  body{font-size:16px}
+  .future li{font-size:14.5px}
+  .wrap{max-width:760px}
+  .h2{font-size:28px}
+  .fv{background:linear-gradient(180deg,#fff,var(--pink-bg))}
+  .fv img{max-width:1100px;margin:0 auto}
+  .fv-copy{font-size:24px}
+  .fv-btns{grid-template-columns:repeat(2,minmax(0,300px));justify-content:center}
+  .worry ul{grid-template-columns:repeat(2,1fr)}
+  .nav{grid-template-columns:repeat(3,1fr)}
+  .room{padding:72px 0}
+  .room-in{max-width:680px}
+  .room-main:has(.phone){grid-template-columns:170px 1fr}
+  .nav{gap:14px}
+  .phone{width:170px}
+  .future ul{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header class="fv">
+  <img src="images/hero_home.jpg" alt="ごきげん姫の自分軸アプリ ～自分の物語の主役は、自分自身～">
+  <div class="fv-txt">
+    <p class="fv-copy">自分の物語の主役は、自分自身</p>
+    <p class="fv-lead">自分の本音に気づき、心と身体を整え、<br>小さな習慣から理想の自分へ。<br>ごきげん姫と一緒に、自分らしくごきげんに生きるための<br>6つのお部屋をご案内します。</p>
+    <div class="fv-btns">
+      <a class="btn js-cta" href="#">ごきげん姫の自分軸アプリを始める</a>
+      <a class="btn sub" href="#rooms">6つのお部屋を見る</a>
+    </div>
+  </div>
+</header>
+
+<section class="sec worry">
+  <div class="wrap">
+    <p class="eyebrow">— こんなお悩み —</p>
+    <h2 class="h2">こんなお悩みは<br>ありませんか？</h2>
+    <ul><li>頼まれると、つい「大丈夫です」と引き受けてしまう</li><li>本当は行きたいお店があるのに、「どこでもいいよ」と合わせてしまう</li><li>帰り道に「なんで言えなかったんだろう」と、ひとり反省会をしてしまう</li><li>既読がつかないだけで、「何か怒らせたかな」と不安になる</li><li>相手の機嫌ひとつで、自分の一日が決まってしまう</li><li>自分のことは「わたしはいいから」と、後回しにしてしまう</li><li>欲しいものがあっても、「もったいない」と元の棚に戻してしまう</li><li>お休みの日も、「自分を優先するなんて、わがままかな」と罪悪感がある</li><li>「やさしいね」と言われるたびに、心のどこかがすり減っていく</li><li>「わたしは、本当はどうしたいんだろう」が、わからなくなる</li><li>自分を大切にする方法を試しても、気づけば誰かのためにがんばる毎日に戻っている</li></ul>
+    <p class="msg">もしひとつでも、<br>「これ、わたしのことかも」と思ったなら。<br>それは、あなたがまじめで、やさしい人だからです ♡</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <p class="eyebrow">— ABOUT —</p>
+    <h2 class="h2">ごきげん姫の自分軸アプリとは？</h2>
+    <div class="what-card">
+      <p>誰かのためにがんばりすぎてしまう、やさしいあなたが、自分の気持ちに戻ってこられる「場所」。それが、ごきげん姫の自分軸アプリです。</p>
+      <p>他人軸で、つい自分より周りを優先してしまう人が、自分軸を持って「こうしたい」「こうありたい」を大切にしていけるように。自分軸マインド・プリンセスケア・ごきげん習慣の3つで、なりたい自分や理想の未来を、少しずつデザインしていけます。</p>
+      <p>開くと、執事のルシアンがやさしく迎えてくれます。何もできなかった日も、何日あいても、責められることはありません。完璧じゃなくて大丈夫。開いた日だけ、主役に戻ればいいのです。</p>
+      <p>気づく、整える、育てる、続ける。その一つひとつを支える6つのお部屋が、ローズパレスにそろっています。その日の気分で、入りたいお部屋をひとつ選ぶだけ。全部を使いこなさなくても、大丈夫です。</p>
+      <div class="loop">
+        <div><i style="background:#e11d48">1</i><p style="margin:0"><b>ホーム</b><span>心と身体の声に気づき、本音を知って、自分の機嫌をとる「ごきげんループ」</span></p></div>
+        <div><i style="background:#d97706">2</i><p style="margin:0"><b>願いの宝箱</b><span>願いや夢、なりたい姿を言葉にして、ゆっくり育てる</span></p></div>
+        <div><i style="background:#7c3aed">3</i><p style="margin:0"><b>心をととのえるお部屋</b><span>モヤモヤした気持ちを、ひとつずつ整理する</span></p></div>
+        <div><i style="background:#db2777">4</i><p style="margin:0"><b>魔法のことば</b><span>自分にかける言葉を見直して、お守りの言葉を集める</span></p></div>
+        <div><i style="background:#16a34a">5</i><p style="margin:0"><b>ごきげん習慣</b><span>朝・昼・夜の小さな習慣と、感謝日記で毎日を整える</span></p></div>
+        <div><i style="background:#0284c7">6</i><p style="margin:0"><b>プリンセスケア</b><span>身体・食事・理想の姿を記録して、自分をいたわる</span></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec rooms-head" id="rooms">
+  <div class="wrap">
+    <p class="eyebrow">— ROSE PALACE —</p>
+    <h2 class="h2">6つのお部屋を<br>ご案内します</h2>
+    <p style="text-align:center;margin:0 0 20px;font-size:14px;color:var(--sub)">ごきげん姫のお城「ローズパレス」には、<br>あなたの毎日を整える、6つのお部屋があります。<br>さあ、一緒に見学してまいりましょう ♡</p>
+    <div class="nav"><a class="tile" href="#home" style="--c:#e11d48;--t:#fff1f2"><img src="images/hero_home.jpg" alt="" loading="lazy"><div class="tile-row"><i>1</i><div><b>ホーム</b><span>ごきげんループで、いまの自分に合うお部屋へ。毎日の自分と向き合う入口です。</span></div></div></a><a class="tile" href="#wish" style="--c:#d97706;--t:#fffbeb"><img src="images/room_wish.jpg" alt="" loading="lazy"><div class="tile-row"><i>2</i><div><b>願いの宝箱</b><span>願いや夢を見つけて、なりたい姿をゆっくり育てるお部屋です。</span></div></div></a><a class="tile" href="#mind" style="--c:#7c3aed;--t:#f5f3ff"><img src="images/room_mind.jpg" alt="" loading="lazy"><div class="tile-row"><i>3</i><div><b>心をととのえるお部屋</b><span>モヤモヤした気持ちを、そっと解きほぐして整えるお部屋です。</span></div></div></a><a class="tile" href="#magic" style="--c:#db2777;--t:#fdf2f8"><img src="images/room_magic.jpg" alt="" loading="lazy"><div class="tile-row"><i>4</i><div><b>魔法のことば</b><span>ことばの魔法で、気持ちをチェンジ。お守りの言葉も集められます。</span></div></div></a><a class="tile" href="#habit" style="--c:#16a34a;--t:#f0fdf4"><img src="images/room_habit.jpg" alt="" loading="lazy"><div class="tile-row"><i>5</i><div><b>ごきげん習慣</b><span>朝・昼・夜の小さな習慣で、毎日をごきげんに整えるお部屋です。</span></div></div></a><a class="tile" href="#care" style="--c:#0284c7;--t:#f0f9ff"><img src="images/room_care.jpg" alt="" loading="lazy"><div class="tile-row"><i>6</i><div><b>プリンセスケア</b><span>身体・食事・理想の姿を、やさしく整えるお部屋です。</span></div></div></a></div>
+  </div>
+</section>
+
+<section class="room" id="home" style="--c:#e11d48;--t:#fff1f2">
+  <div class="room-in">
+    <p class="room-no">ROOM 01　ホーム</p>
+    <img class="room-img" src="images/hero_home.jpg" alt="ホームのイメージイラスト" loading="lazy">
+    <p class="room-catch">毎日の自分と向き合う、ごきげんの入り口。</p>
+    <p class="room-lead">アプリを開くと、最初に出てくるお部屋です。執事のルシアンが、いまの気持ちと身体の声を聞いて、あなたに合うお部屋へそっとご案内します。</p>
+    <div class="gcard"><span class="pill">主な機能</span>
+      <div class="room-main">
+        <div class="phone"><div class="phone-in shot"><img src="images/screen_home.jpg" alt="ホームの画面" loading="lazy"></div></div>
+        <ul class="ticks"><li>「ごきげんループ」の3ステップ：① 気づく（心の声・身体の声）→ ② 本音を知る → ③ 自分で自分の機嫌をとる</li><li>いまの本音に合うお部屋を、大きなボタンで1つだけご案内</li><li>その日に入ったお部屋を振り返る「今日のお部屋めぐり」</li><li>朝・昼・夜など、時間帯で変わる執事のごあいさつ</li></ul>
+      </div>
+    </div>
+    
+    <div class="gcard"><span class="pill">こんな方におすすめ</span><ul class="ticks"><li>周りを優先して、自分の気持ちが後回しになっている方</li><li>いまの自分がどんな状態か、よくわからない方</li><li>「本当はどうしたい？」が、わからなくなっている方</li><li>何から始めればいいか、迷ってしまう方</li><li>ひとりで頑張りすぎて、疲れがたまっている方</li><li>毎日をていねいに、自分と向き合いたい方</li><li>自分の気持ちを、言葉にするのが苦手な方</li></ul></div>
+    <div class="gcard"><span class="pill">得られること</span><ul class="ticks"><li>毎日ほんの少し立ち止まって、自分の気持ちに気づくきっかけになります</li><li>いまの自分に合うお部屋が、迷わずわかります</li><li>「本当はどうしたい？」を考える習慣が育ちます</li><li>自分で自分の機嫌をとる、小さな一歩が決められます</li><li>今日入ったお部屋を振り返って、一日のめぐりが見えます</li><li>執事のやさしいあいさつに、迎えられます</li><li>「今日の自分」を知ることで、無理をしすぎる前に気づけるようになります</li></ul></div>
+  </div>
+</section>
+<section class="room" id="wish" style="--c:#d97706;--t:#fffbeb">
+  <div class="room-in">
+    <p class="room-no">ROOM 02　願いの宝箱</p>
+    <img class="room-img" src="images/room_wish.jpg" alt="願いの宝箱のイメージイラスト" loading="lazy">
+    <p class="room-catch">本音や好きなこと、夢や願いを見つけて、理想の未来を描くお部屋。</p>
+    <p class="room-lead">叶えたい願いや、なりたい姿を、ゆっくり育てるお部屋です。書いた言葉は自動で保存されるので、思いついたときに、気軽に書きためられます。</p>
+    <div class="gcard"><span class="pill">主な機能</span>
+      <div class="room-main">
+        <div class="phone"><div class="phone-in shot"><img src="images/screen_wish.jpg" alt="願いの宝箱の画面" loading="lazy"></div></div>
+        <ul class="ticks"><li>マイプリンセス：お姫様としての自分を書き出すプロフィール</li><li>ウィッシュリスト100：やりたいことを100個まで書きため、叶ったらチェック</li><li>ごきげんになれるモノ：お気に入りを12個集める</li><li>今月の主人公設定：今月は、どんな姫になりたいかを決める</li><li>イメージングワーク：叶った未来を、ありありと感じてみる</li><li>未来レター：未来のわたしへ、手紙を書く</li></ul>
+      </div>
+    </div>
+    <div class="gcard"><span class="pill">6つのページ</span><div class="grid3"><figure><img src="images/w_princess.jpg" alt="マイプリンセス" loading="lazy"><figcaption>マイプリンセス</figcaption></figure><figure><img src="images/w_list.jpg" alt="ウィッシュリスト100" loading="lazy"><figcaption>ウィッシュリスト100</figcaption></figure><figure><img src="images/w_favs.jpg" alt="ごきげんになれるモノ" loading="lazy"><figcaption>ごきげんになれるモノ</figcaption></figure><figure><img src="images/w_month.jpg" alt="今月の主人公設定" loading="lazy"><figcaption>今月の主人公設定</figcaption></figure><figure><img src="images/w_imaging.jpg" alt="イメージングワーク" loading="lazy"><figcaption>イメージングワーク</figcaption></figure><figure><img src="images/w_letter.jpg" alt="未来レター" loading="lazy"><figcaption>未来レター</figcaption></figure></div></div>
+    <div class="gcard"><span class="pill">こんな方におすすめ</span><ul class="ticks"><li>やりたいことがわからない方</li><li>夢や願いがあっても、なかなか言葉にできない方</li><li>「好き」や「ワクワク」を、忘れてしまっている方</li><li>理想の未来を、具体的に描いてみたい方</li><li>願いを、一歩ずつ叶えていきたい方</li><li>やりたいことが多すぎて、決められない方</li><li>「どうせ無理」と、あきらめてきた夢がある方</li></ul></div>
+    <div class="gcard"><span class="pill">得られること</span><ul class="ticks"><li>自分の「好き」や「やりたい」を、言葉にできるようになります</li><li>理想の未来が、少しずつ描けるようになります</li><li>夢や願いに向かう、最初の一歩が見つかります</li><li>書いた言葉は自動で保存され、いつでも見返せます</li><li>「ごきげんになれるモノ」を集めて、自分の機嫌をとる手がかりが見つかります</li><li>未来の自分への手紙で、なりたい姿を言葉にできます</li><li>願いが叶ったときに、チェックを入れて喜びを残せます</li></ul></div>
+  </div>
+</section>
+<section class="room" id="mind" style="--c:#7c3aed;--t:#f5f3ff">
+  <div class="room-in">
+    <p class="room-no">ROOM 03　心をととのえるお部屋</p>
+    <img class="room-img" src="images/room_mind.jpg" alt="心をととのえるお部屋のイメージイラスト" loading="lazy">
+    <p class="room-catch">モヤモヤした気持ちを整理して、心をやさしくときほぐすお部屋。</p>
+    <p class="room-lead">ネガティブな気持ちのための、専用のお部屋です。つらいときに、ひとつずつ、そっと気持ちを解きほぐしていきます。1つだけ書けたら、それで十分です。</p>
+    <div class="gcard"><span class="pill">主な機能</span>
+      <div class="room-main">
+        <div class="phone"><div class="phone-in shot"><img src="images/screen_mind.jpg" alt="心をととのえるお部屋の画面" loading="lazy"></div></div>
+        <ul class="ticks"><li>書き出す：24の言葉から、近い気持ちに名前をつける</li><li>打ち明ける／受けとめる：誰にも言えない気持ちを、そのまま言葉に</li><li>見方を変える：ものごとの見方を、少しだけ変えてみる</li><li>認める：ほめ言葉を選んで、自分を認める</li><li>すぐできる3分の小さなケア（深呼吸・白湯・お散歩など）</li></ul>
+      </div>
+    </div>
+    
+    <div class="gcard"><span class="pill">こんな方におすすめ</span><ul class="ticks"><li>人の目や評価が気になる方</li><li>つい自分を責めてしまう方</li><li>気持ちが重くなりやすい方</li><li>モヤモヤの理由が、自分でもわからない方</li><li>誰にも言えない気持ちを、抱えている方</li><li>つい「大丈夫」と、気持ちをがまんしてしまう方</li><li>感情の波に、振り回されやすい方</li></ul></div>
+    <div class="gcard"><span class="pill">得られること</span><ul class="ticks"><li>気持ちを言葉にすることで、心のモヤモヤが整理されやすくなります</li><li>つらい気持ちを、ひとりで抱えこまずにすみます</li><li>ものごとの見方を、少しだけ変えるきっかけになります</li><li>自分を認める習慣が育ちます</li><li>3分でできる小さなケアで、その場で気持ちを落ち着けられます</li><li>「1つ書けたら十分」と、無理せず取り組めます</li><li>気持ちに名前をつけることで、自分の状態がわかりやすくなります</li></ul></div>
+  </div>
+</section>
+<section class="room" id="magic" style="--c:#db2777;--t:#fdf2f8">
+  <div class="room-in">
+    <p class="room-no">ROOM 04　魔法のことば</p>
+    <img class="room-img" src="images/room_magic.jpg" alt="魔法のことばのイメージイラスト" loading="lazy">
+    <p class="room-catch">自分にかける言葉を見直して、自分を大切にするセルフトークを育てるお部屋。</p>
+    <p class="room-lead">ことばの魔法で、気持ちをチェンジするお部屋です。いまの気持ちを書くと、鏡にプラスの言葉が映ります。気に入った言葉は、お守りとして集められます。</p>
+    <div class="gcard"><span class="pill">主な機能</span>
+      <div class="room-main">
+        <div class="phone"><div class="phone-in shot"><img src="images/screen_magic.jpg" alt="魔法のことばの画面" loading="lazy"></div></div>
+        <ul class="ticks"><li>魔法の言葉でチェンジ：いまの気持ちを書いて、鏡に映るプラスの言葉を唱える</li><li>王宮ライブラリー：200以上のお守りの言葉を、6つのカテゴリーから選べる</li><li>お守りの宝石箱：気に入った言葉が、宝石になってたまっていく</li><li>保存した言葉を「今日の言葉」にして、鏡に映して唱える</li></ul>
+      </div>
+    </div>
+    <div class="gcard"><span class="pill">お守りの言葉（見本）</span><div class="books"><div class="book"><img src="images/book.png" alt="" loading="lazy"><p>自分のペースで<br>歩けばいい</p></div><div class="book"><img src="images/book.png" alt="" loading="lazy"><p>ありのままの<br>自分でいい</p></div><div class="book"><img src="images/book.png" alt="" loading="lazy"><p>わたしは<br>わたし自身の<br>一番の味方</p></div></div></div>
+    <div class="gcard"><span class="pill">こんな方におすすめ</span><ul class="ticks"><li>自分を責める言葉が、口ぐせになっている方</li><li>自分にやさしい言葉をかけたい方</li><li>前向きな言葉を、毎日の支えにしたい方</li><li>気持ちを切りかえるきっかけがほしい方</li><li>自分を大切にする言葉を、見つけたい方</li><li>ネガティブな言葉が、頭の中をぐるぐるする方</li><li>自分をほめるのが苦手な方</li></ul></div>
+    <div class="gcard"><span class="pill">得られること</span><ul class="ticks"><li>自分にかける言葉を見直すきっかけになります</li><li>自分にやさしい言葉を、お守りとして集められます</li><li>気持ちの向きが、少しずつやわらかく変わっていきます</li><li>200以上の言葉から、いまの自分に合うものを選べます</li><li>声に出して唱えることで、気持ちを切りかえるきっかけになります</li><li>保存した言葉を「今日の言葉」にして、いつでも唱えられます</li><li>6つのカテゴリーから、気分に合う言葉を探せます</li></ul></div>
+  </div>
+</section>
+<section class="room" id="habit" style="--c:#16a34a;--t:#f0fdf4">
+  <div class="room-in">
+    <p class="room-no">ROOM 05　ごきげん習慣</p>
+    <img class="room-img" src="images/room_habit.jpg" alt="ごきげん習慣のイメージイラスト" loading="lazy">
+    <p class="room-catch">気分や体調を振り返り、小さな習慣で心と身体を整えるお部屋。</p>
+    <p class="room-lead">朝・昼・夜の小さな習慣と、感謝日記で、毎日のリズムを整えるお部屋です。できたぶんだけ、ハートが増えていきます。少なめから始めて大丈夫です。</p>
+    <div class="gcard"><span class="pill">主な機能</span>
+      <div class="room-main">
+        <div class="phone"><div class="phone-in shot"><img src="images/screen_habit.jpg" alt="ごきげん習慣の画面" loading="lazy"></div></div>
+        <ul class="ticks"><li>今日の小さな約束：朝の儀式・昼のたしなみ・夜のしつらえに習慣を入れて、できたらチェック</li><li>感謝日記：今日ありがとうを感じたことを書く</li><li>小さなご褒美：7日・14日・30日…の達成ごとに、自分へのご褒美を決められる</li><li>連続記録・今週の歩み・カレンダー</li></ul>
+      </div>
+    </div>
+    
+    <div class="gcard"><span class="pill">こんな方におすすめ</span><ul class="ticks"><li>続けるのが苦手な方</li><li>頑張りすぎて、気づくと余裕がなくなっている方</li><li>毎日のリズムを整えたい方</li><li>小さな習慣から始めたい方</li><li>自分のがんばりを、見える形で残したい方</li><li>三日坊主で終わってしまうことが多い方</li><li>一日の終わりに、自分を振り返る時間がほしい方</li></ul></div>
+    <div class="gcard"><span class="pill">得られること</span><ul class="ticks"><li>小さな習慣が積み重なって、毎日のリズムが整いやすくなります</li><li>できた自分に気づいて、自分をほめられるようになります</li><li>日常の小さな幸せに気づきやすくなります</li><li>感謝日記で、ありがとうを感じる時間が増えていきます</li><li>連続記録や今週の歩みで、自分のがんばりが見える形で残ります</li><li>小さなご褒美を決めて、続ける楽しみができます</li><li>自分の習慣を、「＋追加」で自由に足せます</li></ul></div>
+  </div>
+</section>
+<section class="room" id="care" style="--c:#0284c7;--t:#f0f9ff">
+  <div class="room-in">
+    <p class="room-no">ROOM 06　プリンセスケア</p>
+    <img class="room-img" src="images/room_care.jpg" alt="プリンセスケアのイメージイラスト" loading="lazy">
+    <p class="room-catch">運動や食事、サイズの記録を通して、心と身体をいたわり、自分を満たすお部屋。</p>
+    <p class="room-lead">「身体」「食事」「理想の姿」の3つのページで、自分をいたわる毎日をサポートします。数字は、毎日の目安としてお使いください。</p>
+    <div class="gcard"><span class="pill">主な機能</span>
+      <div class="room-main">
+        <div class="phone"><div class="phone-in shot"><img src="images/screen_care.jpg" alt="プリンセスケアの画面" loading="lazy"></div></div>
+        <ul class="ticks"><li>身体：体重などの記録と、散歩・ヨガ・水分・睡眠など8つのゲージ</li><li>食事：1日の目安のカロリーを知って、朝・昼・夜・間食を気軽に記録</li><li>理想の姿：8か所のサイズ記録（エステカルテ）、プリンセスイメージ、ビジョンボード</li><li>1週間・1ヶ月のグラフで、変化を見られる</li></ul>
+      </div>
+    </div>
+    <div class="gcard"><span class="pill">3つのページ</span><div class="grid3 g3"><figure><img src="images/room_care.jpg" alt="身体" loading="lazy"><figcaption>身体</figcaption></figure><figure><img src="images/care_food.jpg" alt="食事" loading="lazy"><figcaption>食事</figcaption></figure><figure><img src="images/care_ideal.jpg" alt="理想の姿" loading="lazy"><figcaption>理想の姿</figcaption></figure></div></div>
+    <div class="gcard"><span class="pill">こんな方におすすめ</span><ul class="ticks"><li>心や身体に余裕がない方</li><li>自分をいたわる時間が持てていない方</li><li>キレイを整えたい方</li><li>食事や運動を、無理なく見直したい方</li><li>なりたい自分を、形にしたい方</li><li>身体の変化に、気づきにくい方</li><li>理想の姿を、イメージで描いてみたい方</li></ul></div>
+    <div class="gcard"><span class="pill">得られること</span><ul class="ticks"><li>自分の身体の声を聞く習慣が身につきます</li><li>心と身体の変化を、記録で見られます</li><li>自分を大切にする感覚が育ちます</li><li>なりたい姿を言葉と写真で描いて、気持ちを高められます</li><li>1日の食事の目安を知って、無理のない見直しに役立ちます</li><li>ゲージのスライドで、運動・水分・睡眠を気軽に記録できます</li><li>サイズの履歴を残して、変化を振り返れます</li></ul></div>
+  </div>
+</section>
+
+<section class="sec future">
+  <div class="wrap">
+    <p class="eyebrow">— FUTURE —</p>
+    <h2 class="h2">ごきげん姫の自分軸アプリで<br>デザインできる未来</h2>
+    <ul><li><i>♡</i><span>自分の機嫌を自分でとって、<br class="fbr">ごきげんな毎日を過ごせる</span></li><li><i>♡</i><span>自分の「いいところ」に気づいて、<br class="fbr">もっと自分に自信を持てる</span></li><li><i>♡</i><span>大切な人から、<br class="fbr">お姫様のように大切にされる</span></li><li><i>♡</i><span>自然体でいられるようになって、<br class="fbr">毎日が心地よくなる</span></li><li><i>♡</i><span>人の目を気にせず、<br class="fbr">好きな自分でいられる</span></li><li><i>♡</i><span>余裕が生まれ、<br class="fbr">周りとの関係も円滑になる</span></li><li><i>♡</i><span>後回しにしていた自分を大切にするほど、<br class="fbr">周りからも大事にされる</span></li><li><i>♡</i><span>毎日がイキイキして、<br class="fbr">充実した日々を過ごせる</span></li><li><i>♡</i><span>やりたいことにワクワク挑戦して、<br class="fbr">なりたい自分に近づいていける</span></li><li><i>♡</i><span>誰かの物語の脇役じゃなく、<br class="fbr">自分の世界の主役として輝ける</span></li><li><i>♡</i><span>理想の未来を、<br class="fbr">自分の手でデザインしていける</span></li></ul>
+    <p class="small">※効果には個人差があります。<br>アプリは、あなたの毎日をやさしく支える道具として、<br>お使いください。</p>
+  </div>
+</section>
+
+<section class="sec cta">
+  <div class="wrap">
+    <div class="gline"></div>
+    <p class="quote">「自分の物語の主役は<br>自分自身」</p>
+    <p>ごきげん姫と一緒に、<br>自分らしくごきげんに生きる毎日を<br>始めてみませんか？</p>
+    <a class="btn js-cta" href="#">ごきげん姫の自分軸アプリを始める</a>
+  </div>
+</section>
+
+<footer>
+  <p>ごきげん姫の自分軸アプリ</p>
+  <p style="font-size:11px;margin:4px 0 0">© gokigenhime. All rights reserved.</p>
+</footer>
+
+<script>
+  // ▼ note の販売ページのURLを、ここに入れてください（例："https://note.com/xxxx/n/xxxxxxxx"）
+  var NOTE_URL = "https://note.com/aya_yoganess/n/n615f5d8288c0?app_launch=false";
+  document.querySelectorAll(".js-cta").forEach(function(a){
+    if (NOTE_URL) { a.href = NOTE_URL; a.target = "_blank"; a.rel = "noopener"; }
+  });
+</script>
+</body>
+</html>
