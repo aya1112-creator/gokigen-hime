@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover" />
+  <title>👑 ごきげん姫の自分軸タイプ診断 ♡</title>
+  <meta name="description" content="いまのあなたの自分軸は？20の質問でわかる、5タイプの自分軸診断 ♡" />
+  <meta property="og:title" content="👑 ごきげん姫の自分軸タイプ診断 ♡" />
+  <meta property="og:description" content="20の質問でわかる、あなたの自分軸タイプ ♡" />
+  <meta property="og:image" content="../apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png" />
+  <meta name="theme-color" content="#fce7f3" />
+  <script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.24.7/babel.min.js"></script>
+  <style>
+    html, body, #root { height: 100%; margin: 0; padding: 0; }
+    body {
+      font-family: "Zen Maru Gothic","Hiragino Maru Gothic ProN","M PLUS Rounded 1c",system-ui,sans-serif;
+      background: linear-gradient(180deg,#fdf2f8 0%,#fdf4fb 50%,#f5f0fb 100%);
+      -webkit-font-smoothing: antialiased;
+      color: #4b1528;
+    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .anim-fade { animation: fadeIn 0.5s ease; }
+    @keyframes slideIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+    .anim-slide { animation: slideIn 0.35s cubic-bezier(.16,1,.3,1); }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    .anim-float { animation: float 3s ease-in-out infinite; }
+    .princess-btn {
+      background: linear-gradient(90deg, #ec4899, #d4537e);
+      color: white; border: none;
+      padding: 14px 36px; border-radius: 999px;
+      font-weight: 500; font-size: 16px;
+      box-shadow: 0 4px 14px rgba(217, 138, 163, 0.3);
+      cursor: pointer; transition: all 0.2s;
+      letter-spacing: 0.05em;
+    }
+    .princess-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(217, 138, 163, 0.4); }
+    .princess-btn:active { transform: translateY(0); }
+    .option-btn {
+      background: white; border: 2px solid #fce7f3; border-radius: 16px;
+      padding: 14px 20px; width: 100%; text-align: left;
+      cursor: pointer; transition: all 0.2s; font-size: 15px;
+      color: #4b1528; margin-bottom: 8px; font-family: inherit;
+    }
+    .option-btn:hover { border-color: #ec4899; background: #fef3f7; transform: translateX(4px); }
+    .option-btn.selected {
+      border-color: #d4537e; background: linear-gradient(90deg, #fce7f3, #fdf2f8);
+      color: #9d174d; font-weight: 500;
+    }
+    .card {
+      background: white; border-radius: 24px;
+      padding: 1.75rem 1.5rem;
+      box-shadow: 0 6px 20px rgba(217,138,163,0.15);
+    }
+    .card-soft {
+      background: white; border-radius: 20px;
+      padding: 1.25rem;
+      box-shadow: 0 4px 14px rgba(217,138,163,0.12);
+    }
+    input, textarea { font-family: inherit; }
+    ::selection { background: #fbcfe8; }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-thumb { background: #fbcfe8; border-radius: 999px; }
+    html, body { min-height: 100%; }
+    body { background: #f9e8f1; }
+    #root { height: auto; min-height: 100%; }
+    /* 縦長のスマホ幅カラム（PCでも中央に細く表示） */
+    .wrap {
+      max-width: 440px; margin: 0 auto; min-height: 100vh; box-sizing: border-box;
+      background: linear-gradient(180deg,#fdf2f8 0%,#fdf4fb 50%,#f5f0fb 100%);
+    }
+    @media (min-width: 500px) { .wrap { box-shadow: 0 0 40px rgba(217,138,163,0.25); } }
+    .card { padding: 1.4rem 1.1rem; border-radius: 20px; }
+    .card-soft { padding: 1rem 1.05rem; border-radius: 16px; }
+    .princess-btn { padding: 15px 28px; font-size: 16px; }
+    .option-btn { padding: 14px 16px; font-size: 15px; border-radius: 14px; }
+    .option-btn:hover { transform: none; }
+    /* ショートLP */
+    .lp-lead { font-size: 16px; line-height: 1.9; color: #4b1528; margin: 4px 0 6px; }
+    .lp-lead b { color: #d4537e; font-size: 18px; }
+    .lp-note { font-size: 12px; color: #9ca3af; margin: 0 0 14px; }
+    .lp-cta { display: block; width: 100%; max-width: 340px; margin: 0 auto; }
+    .lp-sec { padding: 34px 20px 8px; }
+    .lp-eyebrow { font-size: 11px; letter-spacing: 0.25em; color: #d4537e; margin: 0 0 6px; }
+    .lp-h2 { font-size: 19px; line-height: 1.6; font-weight: 700; color: #9d174d; margin: 0 0 16px; }
+    .lp-card { background: #fff; border-radius: 18px; padding: 16px 16px; box-shadow: 0 4px 14px rgba(217,138,163,0.14); margin-bottom: 10px; }
+    .lp-check { display: flex; gap: 10px; align-items: flex-start; margin: 10px 0; font-size: 14.5px; line-height: 1.7; color: #4b1528; }
+    .lp-check span:first-child { color: #ec4899; }
+    .lp-point { display: flex; gap: 14px; align-items: flex-start; }
+    .lp-num { flex: none; width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg,#ec4899,#d4537e); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 15px; }
+    .lp-point-t { margin: 0 0 4px; font-size: 15px; font-weight: 700; color: #9d174d; }
+    .lp-point-d { margin: 0; font-size: 13px; line-height: 1.7; color: #4b5563; }
+    .lp-types { display: flex; flex-direction: column; gap: 10px; }
+    .lp-type { display: flex; gap: 14px; align-items: center; border-radius: 18px; padding: 10px 14px 10px 10px; }
+    .lp-type img { flex: none; width: 72px; height: 72px; border-radius: 14px; object-fit: cover; background: #fff; }
+    .lp-step { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px dashed #fbcfe8; }
+    .lp-step:last-child { border-bottom: none; }
+    .lp-step-n { flex: none; font-size: 11px; font-weight: 700; color: #fff; background: #d4537e; border-radius: 999px; padding: 4px 10px; letter-spacing: 0.08em; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel" data-presets="react">
+    const { useState, useEffect } = React;
+
+    const QUESTIONS = [
+      { text: "迷ったときは、最終的に自分で決めたい", element: "fire" },
+      { text: "「こうしたい」と思ったら、行動に移すのが早い", element: "fire" },
+      { text: "人に反対されても、納得できなければ流されない", element: "fire" },
+      { text: "自分の意見や希望を、はっきり言葉にできる", element: "fire" },
+      { text: "相手の気持ちを優先して、自分の希望を後回しにしがち", element: "water" },
+      { text: "頼まれると、無理をしてでも引き受けてしまう", element: "water" },
+      { text: "人からどう思われるかが、つい気になる", element: "water" },
+      { text: "場の空気を読んで、本音を飲み込むことがある", element: "water" },
+      { text: "「本当は何がしたいのか」が、日によって変わる", element: "wind" },
+      { text: "興味があちこちに移って、続かないことがある", element: "wind" },
+      { text: "人の話を聞くと、自分も違う道を選びたくなる", element: "wind" },
+      { text: "やりたいことはあるのに、まだ形にできていない", element: "wind" },
+      { text: "決めたことは、しんどくても最後までやり遂げたい", element: "earth" },
+      { text: "「ちゃんとしなきゃ」と、自分に厳しくなりがち", element: "earth" },
+      { text: "変化よりも、慣れた安心できる環境を選びがち", element: "earth" },
+      { text: "自分の気持ちより、役割や責任を優先してしまう", element: "earth" },
+      { text: "ひとりで静かに考える時間がないと、自分がわからなくなる", element: "sky" },
+      { text: "本音は心の中にあるのに、うまく言葉にできないことが多い", element: "sky" },
+      { text: "直感で「なんか違う」と感じることが多い", element: "sky" },
+      { text: "人に見せている自分と、本当の自分に差があると感じる", element: "sky" },
+    ];
+
+    const OPTIONS = [
+      { label: "とても当てはまる", value: 5 },
+      { label: "当てはまる", value: 4 },
+      { label: "どちらともいえない", value: 3 },
+      { label: "あまり当てはまらない", value: 2 },
+      { label: "当てはまらない", value: 1 },
+    ];
+
+    const TYPES = {
+      fire: {
+        name: "まっすぐ決める火の姫",
+        emoji: "🔥",
+        catch: "自分で選んで、自分で動く人",
+        image: "./fire.png",
+        desc: "「私はこうしたい」が、はっきりしているお姫様。迷ったときも、最後は自分で決めて動き出せる、強い自分軸を持っています。\n\n人の意見は参考にしながらも、納得できないことには流されません。その潔さと行動力が、周りに勇気を与えています。\n\nただ、軸が強いぶん、頑張りすぎたり、ひとりで背負い込んだりすることも。ときどき立ち止まって、心と身体をゆるめる時間も、軸を守る大切な習慣です ♡",
+        strengths: ["自分で決めて動ける主体性", "納得できないことには流されない芯の強さ", "気持ちを言葉にして伝える力", "決めたら進める行動力", "周りに勇気を与える存在感"],
+        weaknesses: ["頑張りすぎて、休むのを後回しにしがち", "「自分でやったほうが早い」と抱え込みやすい", "ペースの違う人に、イライラしてしまうことがある", "弱音を見せるのが苦手", "走り続けて、疲れに気づきにくい"],
+        shineWhen: ["自分で決めたことに取り組むとき", "やりたいことを言葉にして宣言するとき", "自分のペースで進められるとき", "誰かの背中を押すとき", "休む日も、自分で決めて取れたとき"],
+        step: "今日、頑張った自分に「ごきげん休憩」を10分だけ、自分で予約してみて。",
+        message: "決める力は、あなたの宝物。その力で、休むことも、ちゃんと決めてあげてね ♡",
+        color: '#dc2626',
+        bgColor: '#fee2e2',
+        accentDark: '#991b1b',
+      },
+      water: {
+        name: "やさしさ優先の水の姫",
+        emoji: "💧",
+        catch: "人を思いやるあまり、自分が後回しになる人",
+        image: "./water.png",
+        desc: "人の気持ちにすっと寄り添える、やさしいお姫様。相手の立場や空気を大切にできるのは、あなたの大きな魅力です。\n\nその一方で、「相手のために」と動くうちに、自分の本音が後回しになっていることはありませんか？ 自分軸は、わがままではなく、やさしさを長く続けるための土台です。\n\n自分にも同じやさしさを向けられると、あなたの流れは、もっと軽やかになります ♡",
+        strengths: ["相手の気持ちに気づく共感力", "場をやわらかくする包容力", "聞き上手で、安心感を与える力", "人との調和を大切にできる", "困っている人に手を差し伸べる優しさ"],
+        weaknesses: ["頼まれると断れない", "自分の希望を言い出しにくい", "人の評価が気になりすぎる", "本音を飲み込んで、あとで疲れる", "自分の「好き」がわからなくなることがある"],
+        shineWhen: ["誰かの話をゆっくり聞いているとき", "自分の気持ちも大切にできているとき", "安心できる人と過ごすとき", "「ありがとう」を受け取れたとき", "小さな「NO」を、やさしく伝えられたとき"],
+        step: "今日、「本当はどうしたい？」と、自分に1回だけ聞いてあげて。答えは小さくて大丈夫。",
+        message: "あなたのやさしさは、ちゃんと届いているよ。そのやさしさを、まず自分にも注いであげてね ♡",
+        color: '#0284c7',
+        bgColor: '#e0f2fe',
+        accentDark: '#075985',
+      },
+      wind: {
+        name: "ゆらぎ旅する風の姫",
+        emoji: "🍃",
+        catch: "自分らしさを、軽やかに探している人",
+        image: "./wind.png",
+        desc: "好奇心いっぱいで、いろんな世界に触れながら、自分らしさを探しているお姫様。「本当は何がしたいんだろう」と迷うのは、可能性がたくさんある証拠です。\n\n気持ちが揺れるのは、悪いことではありません。いろんな経験が、あなたの軸の材料になっていきます。\n\nただ、迷いが続くと、自分を責めてしまうことも。「今の私は、探している途中」と思えると、気持ちがふっと軽くなります ♡",
+        strengths: ["なんでも面白がれる好奇心", "新しいことに飛び込む軽やかさ", "いろんな視点を持てる柔軟さ", "人や環境になじむ適応力", "アイデアを生み出す発想力"],
+        weaknesses: ["やりたいことが、日によって変わる", "続かない自分を責めてしまう", "人の意見で、気持ちが揺れやすい", "やりたいことが、形にならない", "選択肢が多くて、決められない"],
+        shineWhen: ["新しい体験をしているとき", "「好き」をいくつも試せるとき", "自由に動ける時間があるとき", "気持ちを言葉にして整理できたとき", "小さく続けられたことが増えたとき"],
+        step: "今日、「最近ちょっと気になること」を3つ書き出してみて。迷っていても、そのままで大丈夫。",
+        message: "ゆらぐことも、あなたらしさ。探している時間そのものが、ちゃんとあなたの軸を育てているよ ♡",
+        color: '#059669',
+        bgColor: '#d1fae5',
+        accentDark: '#065f46',
+      },
+      earth: {
+        name: "こつこつ守る地の姫",
+        emoji: "🌎",
+        catch: "ぶれずに積み重ね、責任を背負う人",
+        image: "./green.png",
+        desc: "約束を守り、コツコツ積み重ねられる、頼もしいお姫様。周りから「しっかりしてる」と信頼される、安定した軸を持っています。\n\nそのぶん、「ちゃんとしなきゃ」「期待に応えなきゃ」と、自分にきびしくなることも。役割や責任を優先するうちに、自分の気持ちが置いてけぼりになることがあります。\n\n頑張ってきた自分を認めて、「やりたい」を小さく許してあげると、あなたの軸は、もっとやわらかく強くなります ♡",
+        strengths: ["約束を守る誠実さ", "コツコツ続けられる継続力", "周りに安心感を与える存在感", "計画的に進める力", "責任感の強さ"],
+        weaknesses: ["「ちゃんとしなきゃ」と自分にきびしくなる", "自分の気持ちより、役割を優先しがち", "変化や急な予定変更が苦手", "頼るのが苦手", "ひとりで抱えて、疲れがたまりやすい"],
+        shineWhen: ["自分のペースで積み重ねているとき", "決めた習慣が続いているとき", "頑張りを誰かに認めてもらえたとき", "「やりたい」を小さく叶えたとき", "頼ることができたとき"],
+        step: "今日、「やらなきゃ」ではなく「やりたい」を1つだけ、予定に入れてみて。",
+        message: "ずっと頑張ってきたあなたへ。今日は、「よくやってるね」と、自分に言ってあげてね ♡",
+        color: '#ca8a04',
+        bgColor: '#fef3c7',
+        accentDark: '#854d0e',
+      },
+      sky: {
+        name: "静かに見つめる空の姫",
+        emoji: "✨",
+        catch: "内側の声を大切にする人",
+        image: "./sky.png",
+        desc: "心の内側を、静かに見つめられるお姫様。直感や感性が豊かで、「なんか違う」「これがいい」を、深く感じ取る力を持っています。\n\n本音は、ちゃんと心の中にあるのに、うまく言葉にできなかったり、人に見せている自分とのズレを感じたりすることもあります。\n\nひとりの時間に心を整理して、小さく言葉にしていくと、あなたの軸が、はっきりと見えてきます ♡",
+        strengths: ["直感やひらめきの鋭さ", "物事の本質を見る力", "ひとりの時間で自分を整えられる", "豊かな想像力と感性", "深く考える力"],
+        weaknesses: ["本音を言葉にするのに時間がかかる", "人に見せる自分と本当の自分に差を感じる", "ひとり時間が足りないと、わからなくなる", "急かされると、気持ちが閉じてしまう", "感じていることを、わかってもらえないと感じる"],
+        shineWhen: ["静かな時間をとれているとき", "感じたことを、言葉やメモにできたとき", "自分の世界を大切にできているとき", "信頼できる人に本音を話せたとき", "直感を信じて選べたとき"],
+        step: "今日、頭に浮かんだ気持ちを、1行だけメモしてみて。きれいな言葉じゃなくて大丈夫。",
+        message: "あなたの内側の声は、ちゃんとあなたを導いてくれる。急がなくていいから、静かに耳をすませてね ♡",
+        color: '#7c3aed',
+        bgColor: '#ede9fe',
+        accentDark: '#5b21b6',
+      },
+    };
+
+    const ELEMENT_ORDER = ['fire', 'water', 'wind', 'earth', 'sky'];
+
+    function calcElementScores(answers) {
+      const scores = { fire: 0, water: 0, wind: 0, earth: 0, sky: 0 };
+      QUESTIONS.forEach((q, i) => {
+        const val = answers[i] || 3;
+        scores[q.element] += val;
+      });
+      return scores;
+    }
+
+    function getTopElement(scores) {
+      let top = 'sky';
+      let max = -1;
+      ELEMENT_ORDER.forEach(el => {
+        if (scores[el] > max) { max = scores[el]; top = el; }
+      });
+      return top;
+    }
+
+    function App() {
+      const [stage, setStage] = useState('intro');
+      const [currentQ, setCurrentQ] = useState(0);
+      const [answers, setAnswers] = useState({});
+
+      const scores = calcElementScores(answers);
+      const topElement = getTopElement(scores);
+      const r = TYPES[topElement];
+
+      function selectAnswer(value) {
+        const newAnswers = { ...answers, [currentQ]: value };
+        setAnswers(newAnswers);
+        if (currentQ < QUESTIONS.length - 1) {
+          setTimeout(() => setCurrentQ(currentQ + 1), 280);
+        } else {
+          setTimeout(() => {
+            setStage('result');
+            window.scrollTo(0, 0);
+          }, 280);
+        }
+      }
+
+      function restart() {
+        setStage('intro');
+        setCurrentQ(0);
+        setAnswers({});
+        window.scrollTo(0, 0);
+      }
+
+      function startQuiz() {
+        setStage('quiz');
+        setCurrentQ(0);
+        setAnswers({});
+        window.scrollTo(0, 0);
+      }
+
+      if (stage === 'intro') {
+        return (
+          <div className="wrap anim-fade" style={{textAlign:'center'}}>
+            {/* ファーストビュー */}
+            <img src="./shindan.png" alt="ごきげん姫 自分軸タイプ診断" style={{width:'100%', height:'auto', display:'block'}} />
+            <div style={{padding:'20px 20px 8px'}}>
+              <p className="lp-lead">
+                20の質問で、いまのあなたの<br/>
+                <b>自分軸タイプ</b>がわかる、無料診断 ♡
+              </p>
+              <p className="lp-note">全20問・約3分　／　登録不要・完全匿名</p>
+              <button className="princess-btn lp-cta" onClick={() => startQuiz()}>診断をはじめる ♡</button>
+            </div>
+
+            {/* こんな人に */}
+            <section className="lp-sec">
+              <p className="lp-eyebrow">— こんな方へ —</p>
+              <h2 className="lp-h2">こんなこと、ありませんか？</h2>
+              <div className="lp-card" style={{textAlign:'left'}}>
+                {['人に合わせすぎて、ぐったり疲れてしまう','「本当はどうしたい？」がわからなくなる','頑張っているのに、なぜか心が満たされない','もっと自分らしく、ごきげんに過ごしたい'].map((t,i)=>(
+                  <p key={i} className="lp-check"><span>♡</span><span>{t}</span></p>
+                ))}
+              </div>
+            </section>
+
+            {/* わかること */}
+            <section className="lp-sec">
+              <p className="lp-eyebrow">— 診断でわかること —</p>
+              <h2 className="lp-h2">結果で、3つのことがわかります</h2>
+              {[
+                ['1','あなたの自分軸タイプ','5つのお姫様タイプから、いまのあなたに近いタイプをお知らせします。'],
+                ['2','強みと、つまずきやすいところ','自分らしさの強みと、ごきげんを崩しやすいポイントがわかります。'],
+                ['3','今日からの小さな一歩','むずかしいことは、ありません。今日できる、小さな1つをお届けします。'],
+              ].map(([n,t,d])=>(
+                <div key={n} className="lp-card lp-point">
+                  <div className="lp-num">{n}</div>
+                  <div style={{textAlign:'left'}}>
+                    <p className="lp-point-t">{t}</p>
+                    <p className="lp-point-d">{d}</p>
+                  </div>
+                </div>
+              ))}
+            </section>
+
+            {/* 5タイプ */}
+            <section className="lp-sec">
+              <p className="lp-eyebrow">— 5つのタイプ —</p>
+              <h2 className="lp-h2">あなたは、どのお姫様？</h2>
+              <div className="lp-types">
+                {ELEMENT_ORDER.map(el => {
+                  const t = TYPES[el];
+                  return (
+                    <div key={el} className="lp-type" style={{background:t.bgColor}}>
+                      <img src={t.image} alt={t.name} />
+                      <div style={{textAlign:'left'}}>
+                        <p style={{margin:0, fontSize:15, fontWeight:700, color:t.accentDark}}>{t.emoji} {t.name}</p>
+                        <p style={{margin:'3px 0 0', fontSize:12, color:'#4b1528', lineHeight:1.6}}>{t.catch}</p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+
+            {/* 流れ */}
+            <section className="lp-sec">
+              <p className="lp-eyebrow">— 診断の流れ —</p>
+              <h2 className="lp-h2">かんたん3ステップ</h2>
+              <div className="lp-card" style={{textAlign:'left'}}>
+                {[['20の質問に答える','直感で、5段階から選ぶだけ（約3分）'],['タイプがわかる','あなたの自分軸タイプを表示します'],['小さな一歩を受け取る','今日からできる、やさしい1つ']].map(([t,d],i)=>(
+                  <div key={i} className="lp-step">
+                    <span className="lp-step-n">STEP {i+1}</span>
+                    <div><p style={{margin:0, fontSize:15, fontWeight:700, color:'#9d174d'}}>{t}</p><p style={{margin:'2px 0 0', fontSize:12.5, color:'#6b7280'}}>{d}</p></div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* 最後のCTA */}
+            <section className="lp-sec" style={{paddingBottom:8}}>
+              <h2 className="lp-h2" style={{marginBottom:14}}>さあ、いまの自分に<br/>会いにいきましょう ♡</h2>
+              <button className="princess-btn lp-cta" onClick={() => startQuiz()}>診断をはじめる ♡</button>
+              <p className="lp-note" style={{marginTop:12}}>※ 医療的な診断ではなく、自己理解のヒントです。</p>
+            </section>
+
+            <p style={{fontSize:11, color:'#9ca3af', margin:'24px 0 0', padding:'0 0 36px'}}>♡ ごきげん姫の自分軸 ♡</p>
+          </div>
+        );
+      }
+
+      if (stage === 'quiz') {
+        const q = QUESTIONS[currentQ];
+        const progress = ((currentQ + 1) / QUESTIONS.length) * 100;
+        return (
+          <div className="wrap" style={{padding:'1.5rem 1rem 3rem'}}>
+            <div style={{marginBottom:20}}>
+              <div style={{display:'flex', justifyContent:'space-between', fontSize:12, color:'#9d174d', marginBottom:6}}>
+                <span>質問 {currentQ + 1} / {QUESTIONS.length}</span>
+                <span>{Math.round(progress)}%</span>
+              </div>
+              <div style={{background:'#fce7f3', borderRadius:999, height:6, overflow:'hidden'}}>
+                <div style={{
+                  background:'linear-gradient(90deg, #ec4899, #d4537e)',
+                  height:'100%', width:`${progress}%`,
+                  transition:'width 0.4s ease'
+                }}></div>
+              </div>
+            </div>
+
+            <div className="anim-slide card" key={currentQ} style={{marginBottom:16}}>
+              <div style={{fontSize:12, color:'#d4537e', marginBottom:8, letterSpacing:'0.15em'}}>
+                — Q{currentQ + 1} —
+              </div>
+              <p style={{fontSize:17, color:'#4b1528', lineHeight:1.7, margin:'0 0 22px', fontWeight:500}}>
+                {q.text}
+              </p>
+
+              <div>
+                {OPTIONS.map(opt => (
+                  <button
+                    key={opt.value}
+                    className={'option-btn ' + (answers[currentQ] === opt.value ? 'selected' : '')}
+                    onClick={() => selectAnswer(opt.value)}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {currentQ > 0 && (
+              <div style={{textAlign:'center', marginTop:12}}>
+                <button onClick={() => setCurrentQ(currentQ - 1)}
+                  style={{background:'none', border:'none', color:'#9d174d', fontSize:13, cursor:'pointer', padding:'8px 12px'}}>
+                  ← 前の質問に戻る
+                </button>
+              </div>
+            )}
+          </div>
+        );
+      }
+
+      if (stage === 'result' && r) {
+        const appUrl = "../lp/";
+        const shareUrl = window.location.href;
+        const shareText = `私は【${r.emoji} ${r.name}】でした ♡\nあなたの自分軸タイプは？\n\n#ごきげん姫自分軸診断 #ごきげん姫の自分軸`;
+        const xUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`;
+        const lineUrl = `https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`;
+
+        return (
+          <div className="wrap anim-fade" style={{padding:'1.5rem 1rem 3rem'}}>
+            <div style={{textAlign:'center', marginBottom:16}}>
+              <p style={{fontSize:12, color:'#d4537e', letterSpacing:'0.3em', margin:0}}>
+                — あなたの診断結果 —
+              </p>
+            </div>
+
+            <div className="card" style={{marginBottom:14, textAlign:'center', border:`2px solid ${r.bgColor}`}}>
+              <div style={{display:'inline-block', padding:'6px 18px', background:r.bgColor, borderRadius:999, color:r.accentDark, fontSize:12, letterSpacing:'0.15em', marginBottom:14, fontWeight:500}}>
+                {r.emoji} あなたは
+              </div>
+              <h1 style={{fontSize:23, color:'#9d174d', fontWeight:500, margin:'0 0 6px', lineHeight:1.4}}>
+                {r.name}
+              </h1>
+              <p style={{fontSize:13, color:r.color, marginBottom:20, letterSpacing:'0.05em'}}>
+                〜 {r.catch} 〜
+              </p>
+
+              <div style={{width:160, height:160, margin:'0 auto 20px', background:r.bgColor, borderRadius:'50%', display:'flex', alignItems:'center', justifyContent:'center', overflow:'hidden', boxShadow:`0 4px 20px ${r.color}33`}}>
+                <img src={r.image} alt={r.name} style={{width:'100%', height:'100%', objectFit:'cover'}} onError={(e)=>{e.target.style.display='none'}} />
+              </div>
+
+              <div style={{textAlign:'left', background:'#fef9fb', padding:'16px 18px', borderRadius:14}}>
+                {r.desc.split('\n\n').map((para, i) => (
+                  <p key={i} style={{fontSize:14, color:'#4b1528', lineHeight:1.9, margin: i===0 ? '0 0 12px' : '0 0 12px'}}>
+                    {para}
+                  </p>
+                ))}
+              </div>
+            </div>
+
+            <div className="card-soft" style={{marginBottom:10}}>
+              <p style={{fontSize:13, color:'#d4537e', fontWeight:500, margin:'0 0 10px', letterSpacing:'0.15em'}}>
+                ✨ あなたの強み
+              </p>
+              {r.strengths.map((s,i) => (
+                <p key={i} style={{fontSize:14, color:'#4b1528', margin:'6px 0', display:'flex', alignItems:'flex-start'}}>
+                  <span style={{color:r.color, marginRight:10, fontSize:13, lineHeight:1.6}}>♡</span> <span>{s}</span>
+                </p>
+              ))}
+            </div>
+
+            <div className="card-soft" style={{marginBottom:10}}>
+              <p style={{fontSize:13, color:'#d4537e', fontWeight:500, margin:'0 0 10px', letterSpacing:'0.15em'}}>
+                🌸 つまずきやすいところ
+              </p>
+              {r.weaknesses.map((s,i) => (
+                <p key={i} style={{fontSize:14, color:'#4b1528', margin:'6px 0', display:'flex', alignItems:'flex-start'}}>
+                  <span style={{color:r.color, marginRight:10, fontSize:13, lineHeight:1.6}}>♡</span> <span>{s}</span>
+                </p>
+              ))}
+            </div>
+
+            <div className="card-soft" style={{marginBottom:14}}>
+              <p style={{fontSize:13, color:'#d4537e', fontWeight:500, margin:'0 0 10px', letterSpacing:'0.15em'}}>
+                💎 あなたらしく輝けるとき
+              </p>
+              {r.shineWhen.map((s,i) => (
+                <p key={i} style={{fontSize:14, color:'#4b1528', margin:'6px 0', display:'flex', alignItems:'flex-start'}}>
+                  <span style={{color:r.color, marginRight:10, fontSize:13, lineHeight:1.6}}>♡</span> <span>{s}</span>
+                </p>
+              ))}
+            </div>
+
+            <div className="card-soft" style={{marginBottom:14, background:'#fef9fb'}}>
+              <p style={{fontSize:13, color:'#d4537e', fontWeight:500, margin:'0 0 10px', letterSpacing:'0.15em'}}>
+                🌟 自分軸バランス
+              </p>
+              {ELEMENT_ORDER.map(el => {
+                const t = TYPES[el];
+                const score = scores[el];
+                const pct = (score / 20) * 100;
+                return (
+                  <div key={el} style={{marginBottom:8}}>
+                    <div style={{display:'flex', justifyContent:'space-between', fontSize:12, marginBottom:3, color:t.accentDark}}>
+                      <span>{t.emoji} {t.name.replace('の姫','').replace('の','')}</span>
+                      <span>{score}/20</span>
+                    </div>
+                    <div style={{background:'#f3e8ed', borderRadius:999, height:5, overflow:'hidden'}}>
+                      <div style={{background:t.color, height:'100%', width:`${pct}%`, transition:'width 0.6s ease'}}></div>
+                    </div>
+                  </div>
+                );
+              })}
+              <p style={{fontSize:11, color:'#9ca3af', marginTop:12, textAlign:'center'}}>
+                5つのタイプは、すべてあなたの中にあるよ ♡
+              </p>
+            </div>
+
+            <div style={{background:`linear-gradient(135deg, ${r.bgColor} 0%, #fff 100%)`, borderRadius:20, padding:'1.5rem 1.25rem', boxShadow:'0 6px 20px rgba(217,138,163,0.18)', marginBottom:14, border:`1.5px solid ${r.color}33`}}>
+              <p style={{fontSize:12, color:r.accentDark, fontWeight:500, margin:'0 0 12px', letterSpacing:'0.2em', textAlign:'center'}}>
+                — 🌹 今日からの小さな一歩 —
+              </p>
+              <p style={{fontSize:15, color:'#4b1528', lineHeight:1.9, margin:'0 0 16px', textAlign:'center'}}>
+                {r.step}
+              </p>
+              <p style={{fontSize:12, color:'#6b7280', lineHeight:1.9, margin:0, textAlign:'center'}}>
+                自分軸を整える習慣は、<a href={appUrl} target="_blank" rel="noopener" style={{color:'#d4537e'}}>ごきげん姫のアプリ</a>で続けられます ♡
+              </p>
+            </div>
+
+            <div style={{background:`linear-gradient(135deg, #fef9fb, ${r.bgColor}66, #fef9fb)`, borderRadius:20, padding:'1.5rem 1.25rem', boxShadow:'0 4px 14px rgba(217,138,163,0.12)', marginBottom:14, textAlign:'center'}}>
+              <p style={{fontSize:12, color:r.accentDark, fontWeight:500, margin:'0 0 12px', letterSpacing:'0.2em'}}>
+                — 💌 あなたへ贈るメッセージ —
+              </p>
+              <p style={{fontSize:14, color:'#4b1528', lineHeight:2, margin:0, fontStyle:'italic'}}>
+                {r.message}
+              </p>
+            </div>
+
+            <div className="card-soft" style={{textAlign:'center', marginBottom:14}}>
+              <p style={{fontSize:13, color:'#d4537e', margin:'0 0 14px', letterSpacing:'0.15em'}}>
+                💗 友達にも教えてあげる ♡
+              </p>
+              <div style={{display:'flex', gap:10, justifyContent:'center', flexWrap:'wrap'}}>
+                <a href={xUrl} target="_blank" rel="noopener" style={{
+                  display:'inline-block', padding:'10px 24px', background:'#000', color:'#fff',
+                  borderRadius:999, textDecoration:'none', fontSize:13, fontWeight:500
+                }}>𝕏 でシェア</a>
+                <a href={lineUrl} target="_blank" rel="noopener" style={{
+                  display:'inline-block', padding:'10px 24px', background:'#06c755', color:'#fff',
+                  borderRadius:999, textDecoration:'none', fontSize:13, fontWeight:500
+                }}>LINE でシェア</a>
+              </div>
+            </div>
+
+            <div style={{textAlign:'center', marginTop:14}}>
+              <button onClick={restart} style={{background:'none', border:'none', color:'#9d174d', fontSize:13, cursor:'pointer', padding:'8px 12px'}}>
+                ↻ もう一度診断する
+              </button>
+            </div>
+
+            <div style={{textAlign:'center', marginTop:30, fontSize:11, color:'#9ca3af', letterSpacing:'0.15em'}}>
+              ♡ ・ ♡ ・ ♡ ・ ♡<br/>
+              ごきげん姫の自分軸
+            </div>
+          </div>
+        );
+      }
+
+      return null;
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App/>);
+  </script>
+</body>
+</html>
