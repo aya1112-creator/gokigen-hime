@@ -297,7 +297,7 @@
               <p className="lp-eyebrow">— こんな方へ —</p>
               <h2 className="lp-h2">こんなこと、ありませんか？</h2>
               <div className="lp-card" style={{textAlign:'left'}}>
-                {['人に合わせすぎて、ぐったり疲れてしまう','「本当はどうしたい？」がわからなくなる','頑張っているのに、なぜか心が満たされない','もっと自分らしく、ごきげんに過ごしたい'].map((t,i)=>(
+                {['頼まれると、つい「大丈夫です」と引き受けてしまう','本当は行きたいお店があるのに、「どこでもいいよ」と合わせてしまう','夜寝る前に「なんで言えなかったんだろう」と、ひとり反省会をしてしまう','既読がつかないだけで、「何か怒らせたかな」と不安になる','相手の機嫌ひとつで、自分の一日が決まってしまう','自分のことは「わたしはいいから」と、後回しにしてしまう','「わたしは、本当はどうしたいんだろう」が、わからなくなる'].map((t,i)=>(
                   <p key={i} className="lp-check"><span>♡</span><span>{t}</span></p>
                 ))}
               </div>
@@ -420,8 +420,8 @@
       }
 
       if (stage === 'result' && r) {
-        const appUrl = "../lp/";
-        const shareUrl = window.location.href;
+        const appUrl = "https://aya1112-creator.github.io/gokigen-hime/intro/";
+        const shareUrl = "https://aya1112-creator.github.io/gokigen-hime/jikojiku/";
         const shareText = `私は【${r.emoji} ${r.name}】でした ♡\nあなたの自分軸タイプは？\n\n#ごきげん姫自分軸診断 #ごきげん姫の自分軸`;
         const xUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`;
         const lineUrl = `https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`;
@@ -524,7 +524,7 @@
                 {r.step}
               </p>
               <p style={{fontSize:12, color:'#6b7280', lineHeight:1.9, margin:0, textAlign:'center'}}>
-                自分軸を整える習慣は、<a href={appUrl} target="_blank" rel="noopener" style={{color:'#d4537e'}}>ごきげん姫のアプリ</a>で続けられます ♡
+                自分軸を整える習慣は、<a href={appUrl} target="_blank" rel="noopener" style={{color:'#d4537e'}}>ごきげん姫の自分軸アプリ</a>で続けられます ♡
               </p>
             </div>
 
